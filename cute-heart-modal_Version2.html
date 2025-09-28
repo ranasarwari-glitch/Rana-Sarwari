@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cute Heart Modal</title>
+<style>
+  body { font-family: Arial, sans-serif; }
+  a#cute-link {
+    cursor: pointer;
+    color: #e91e63;
+    font-weight: bold;
+    text-decoration: underline;
+  }
+  .modal {
+    display: none; position: fixed; z-index: 10; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(0,0,0,0.5);
+  }
+  .modal-content {
+    position: relative; background-color: #fff0f6; margin: 15% auto;
+    padding: 20px; border-radius: 15px; width: 320px;
+    box-shadow: 0 0 15px 5px #f48fb1; text-align: center;
+  }
+  .close-btn {
+    position: absolute; top: 10px; right: 15px;
+    font-size: 22px; font-weight: bold; color: #c2185b; cursor: pointer;
+  }
+  .close-btn:hover { color: #880e4f; }
+  .heart {
+    width: 100px; height: 90px; position: relative; margin: 0 auto 15px auto;
+    transform: rotate(-45deg); animation: beat 1s infinite;
+  }
+  .heart::before, .heart::after {
+    content: ""; width: 100px; height: 90px; background: #e91e63; border-radius: 50%; position: absolute;
+  }
+  .heart::before { top: 0; left: 0; }
+  .heart::after { top: 0; right: 0; }
+  @keyframes beat {
+    0%, 100% { transform: rotate(-45deg) scale(1); }
+    50% { transform: rotate(-45deg) scale(1.2); }
+  }
+  .message { font-size: 16px; color: #880e4f; }
+</style>
+</head>
+<body>
+<a id="cute-link">Click here to see a cute heart ♥</a>
+<div class="modal" id="cute-modal">
+  <div class="modal-content">
+    <span class="close-btn" id="close-cute">&times;</span>
+    <div class="heart"></div>
+    <div class="message">Hello! Sending love and positivity your way! ❤️</div>
+  </div>
+</div>
+<script>
+const cuteLink = document.getElementById('cute-link');
+const modal = document.getElementById('cute-modal');
+const closeBtn = document.getElementById('close-cute');
+cuteLink.addEventListener('click', () => { modal.style.display = 'block'; });
+closeBtn.addEventListener('click', () => { modal.style.display = 'none'; });
+window.addEventListener('click', (event) => {
+  if (event.target === modal) { modal.style.display = 'none'; }
+});
+</script>
+</body>
+</html>
